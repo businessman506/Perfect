@@ -1,0 +1,26 @@
+# Supabase local development config (supabase start). Only the settings PERFECT depends on are
+# listed; everything else uses the CLI defaults. Hosted projects need the same API schema list
+# set in Dashboard > Settings > API > Exposed schemas.
+project_id = "perfect"
+
+[api]
+enabled = true
+# The app reads core, calendar, growth and coach through PostgREST. `app` stays private.
+schemas = ["public", "core", "calendar", "growth", "coach"]
+extra_search_path = ["public"]
+max_rows = 500
+
+[auth]
+enabled = true
+site_url = "perfect://"
+additional_redirect_urls = ["perfect://auth-callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.ai-gateway]
+verify_jwt = true

@@ -1,4 +1,3 @@
-/* eslint-env jest */
 /**
  * Row-level-security and couple-lifecycle tests against a real PostgreSQL server.
  * Covers PV-01 (no cycle vocabulary), PV-04 (allow/deny matrix), partner disconnect revocation,

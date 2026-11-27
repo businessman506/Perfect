@@ -30,4 +30,14 @@ describe('cycle privacy boundary', () => {
       expect({ f, hit: /features\/cycle/.test(fs.readFileSync(f, 'utf8')) }).toEqual({ f, hit: false });
     }
   });
+
+  test('the Coach screen and AI gateway never reference cycle data', () => {
+    const roots = [path.join(__dirname, '..', 'app', '(tabs)', 'coach'), path.join(__dirname, '..', '..', 'supabase', 'functions')];
+    for (const root of roots) {
+      for (const f of files(root).filter((x) => /\.(ts|tsx)$/.test(x))) {
+        const text = fs.readFileSync(f, 'utf8');
+        expect({ f, hit: /features\/cycle|useCycle|cycle\/store/.test(text) }).toEqual({ f, hit: false });
+      }
+    }
+  });
 });
