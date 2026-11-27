@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "PERFECT",
+    "slug": "perfect",
+    "scheme": "perfect",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF8F0"
+    },
+    "ios": {
+      "bundleIdentifier": "app.perfect.companion",
+      "supportsTablet": false,
+      "deploymentTarget": "17.0",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "PERFECT reads your menstrual flow records from Apple Health to show cycle estimates. The records stay encrypted on this iPhone and are never sent to PERFECT's servers, your partner or Conversation Coach.",
+        "NSHealthUpdateUsageDescription": "PERFECT does not write to Apple Health.",
+        "NSFaceIDUsageDescription": "PERFECT can use Face ID to lock the app.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": []
+      }
+    },
+    "android": {
+      "package": "app.perfect.companion",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store",
+      "expo-localization",
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      ["expo-splash-screen", { "backgroundColor": "#FFF8F0", "image": "./assets/splash-icon.png", "imageWidth": 160 }],
+      ["expo-notifications", { "color": "#F47721" }],
+      ["expo-local-authentication", { "faceIDPermission": "PERFECT can use Face ID to lock the app." }],
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "perfect-healthkit",
+  "version": "0.1.0",
+  "description": "Read-only Apple HealthKit menstrual-flow bridge and backup exclusion for PERFECT",
+  "license": "UNLICENSED",
+  "author": "PERFECT",
+  "homepage": "https://perfect.example",
+  "private": true
+}
